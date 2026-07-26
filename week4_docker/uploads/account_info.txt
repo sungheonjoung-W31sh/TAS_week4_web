@@ -1,0 +1,7 @@
+[account : test]
+
+test / 1111
+admin / 1414
+boy1 / 1111
+girl2 / 2222
+user3 / 3333

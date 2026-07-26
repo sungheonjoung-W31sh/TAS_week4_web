@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+	<nav class="tab-menu">
+		<a href="/home" class="tab">홈</a>
+		<a href="/search_user" class="tab">사용자 검색</a>
+		<a href="/my_page" class="tab">마이페이지</a>
+		<a href="/manage" class="tab">게시판 관리</a>
+		<a href="/logout" class="tab">로그아웃</a>
+		<span class="welcome"><strong>{{ real_name }}</strong>님, 환영합니다!</span>
+		<img src="{{ url_for('static', filename='images/' + my_profile) }}" class="nav-profile" alt="프로필">
+	</nav>
+	<h2>글 작성</h2>
+    <div class="write-form">        
+        <form action="/create_post" method="POST" enctype="multipart/form-data">
+            <select name="post_type" id="post_type">
+                <option value="open">공개글</option>
+                <option value="secret">비밀글</option>
+            </select>
+            <input type="text" name="title" placeholder="제목" required>
+            <textarea name="content" placeholder="내용" rows="10" required></textarea>
+			<div id="secret_pw_wrap" style="display:none;">
+                <input type="password" name="post_password" placeholder="비밀번호">
+				<input type="password" name="post_password_check" placeholder="비밀번호 확인">
+            </div>
+			<input type="file" name="attachment">			
+            <button type="submit">글 등록</button>
+        </form>
+    </div>
+
+<script>
+    document.getElementById('post_type').addEventListener('change', function() {
+        const wrap = document.getElementById('secret_pw_wrap');
+        wrap.style.display = this.value === 'secret' ? 'block' : 'none';
+    });
+</script>
+</body>
+
+</html>

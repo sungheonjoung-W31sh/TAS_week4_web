@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>계정 찾기</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="login-page">
+    <div class="profile">
+        <div class="find-tabs">
+            <button type="button" class="tab-btn active" onclick="showTab('id')">아이디 찾기</button>
+            <button type="button" class="tab-btn" onclick="showTab('pw')">비밀번호 재설정</button>
+        </div>
+
+<!-- 아이디 찾기 -->
+
+        <div id="tab-id">
+            <table>
+                <tr>
+                    <th>이름</th>
+                    <td><input type="text" id="id_name" required></td>
+                </tr>
+                <tr>
+                    <th>이메일</th>
+                    <td><input type="email" id="id_email" required></td>
+                </tr>
+            </table>
+            <div class="btn-group">
+                <button type="button" class="btn-save" onclick="findId()">아이디 찾기</button>
+            </div>
+            <p id="id_result"></p>
+        </div>
+
+<!-- 비밀번호 재설정 -->
+        <div id="tab-pw" style="display:none;">
+
+<!-- 본인 확인 -->
+            <div id="pw_step1">
+                <table>
+                    <tr>
+                        <th>아이디</th>
+                        <td><input type="text" id="pw_id" required></td>
+                    </tr>
+                    <tr>
+                        <th>이메일</th>
+                        <td><input type="email" id="pw_email" required></td>
+                    </tr>
+                </table>
+                <div class="btn-group">
+                    <button type="button" class="btn-save" onclick="sendCode()">인증코드 발급</button>
+                </div>
+            </div>
+
+
+<!-- 코드 확인 -->
+            <div id="pw_step2" style="display:none;">
+                <table>
+                    <tr>
+                        <th>인증코드</th>
+                        <td><input type="text" id="pw_code" placeholder="발급된 코드 입력"></td>
+                    </tr>
+                </table>
+                <div class="btn-group">
+                    <button type="button" class="btn-save" onclick="verifyCode()">코드 확인</button>
+                </div>
+            </div>
+
+
+<!-- 새 비밀번호 -->
+            <div id="pw_step3" style="display:none;">
+                <table>
+                    <tr>
+                        <th>새 비밀번호</th>
+                        <td><input type="password" id="pw_new"></td>
+                    </tr>
+                    <tr>
+                        <th>비밀번호 확인</th>
+                        <td><input type="password" id="pw_new_check"></td>
+                    </tr>
+                </table>
+                <div class="btn-group">
+                    <button type="button" class="btn-save" onclick="resetPw()">재설정</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="btn-group">
+            <a href="/" class="btn-cancel">로그인으로 돌아가기</a>
+        </div>
+    </div>
+
+    <script>
+        // 탭 전환
+        function showTab(tab) {
+            document.getElementById('tab-id').style.display = (tab === 'id') ? 'block' : 'none';
+            document.getElementById('tab-pw').style.display = (tab === 'pw') ? 'block' : 'none';
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        // 아이디 찾기
+        function findId() {
+            const name = document.getElementById('id_name').value;
+            const email = document.getElementById('id_email').value;
+            fetch('/find_id_api', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name, email })
+            })
+            .then(res => res.json())
+            .then(data => {
+                const result = document.getElementById('id_result');
+                if (data.success) {
+                    result.innerHTML = '회원님의 아이디는 <strong>' + data.id + '</strong> 입니다.';
+                } else {
+                    result.innerHTML = '<span style="color:#d9534f;">' + data.message + '</span>';
+                }
+            });
+        }
+
+        // 1단계: 코드 발급
+        function sendCode() {
+            const id = document.getElementById('pw_id').value;
+            const email = document.getElementById('pw_email').value;
+            fetch('/send_code', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ id, email })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    alert('인증코드: ' + data.code);
+                    document.getElementById('pw_step1').style.display = 'none';
+                    document.getElementById('pw_step2').style.display = 'block';
+                } else {
+                    alert(data.message);
+                }
+            });
+        }
+
+        // 2단계: 코드 확인
+        function verifyCode() {
+            const code = document.getElementById('pw_code').value;
+            fetch('/verify_code', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ code })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    document.getElementById('pw_step2').style.display = 'none';
+                    document.getElementById('pw_step3').style.display = 'block';
+                } else {
+                    alert(data.message);
+                }
+            });
+        }
+
+        // 3단계: 재설정
+        function resetPw() {
+            const pw = document.getElementById('pw_new').value;
+            const pw_check = document.getElementById('pw_new_check').value;
+            if (pw !== pw_check) {
+                alert('비밀번호가 일치하지 않습니다.');
+                return;
+            }
+            fetch('/reset_pw', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ pw })
+            })
+            .then(res => res.json())
+            .then(data => {
+                alert(data.message);
+                if (data.success) location.href = '/';
+            });
+        }
+    </script>
+</body>
+</html>

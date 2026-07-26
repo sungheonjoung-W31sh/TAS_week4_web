@@ -1,0 +1,30 @@
+<head>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<nav class="tab-menu">
+    <a href="/home" class="tab">홈</a>
+	<a href="/search_user" class="tab">사용자 검색</a>
+	<a href="/my_page" class="tab">마이페이지</a>
+	<a href="/manage" class="tab">게시판 관리</a>
+	<a href="/logout" class="tab">로그아웃</a>
+	<span class="welcome"><strong>{{ real_name }}</strong>님, 환영합니다!</span>
+	<img src="{{ url_for('static', filename='images/' + my_profile) }}" class="nav-profile" alt="프로필">
+</nav>
+<body>
+   <div class="post-detail">
+        <h2>{{ post[1] }}</h2>
+        <p class="writer">작성자: {{ post[3] }}</p>
+        <hr>
+        <p class="content">{{ post[2] }}</p>
+		
+		{% if post[4] %}
+		<div class="attachment">
+			<strong>첨부파일:</strong>
+			<a href="/download/{{ post[0] }}">{{ post[4] }}</a>
+		</div>
+		{% endif %}
+		
+        <a href="/home" class="btn">목록으로</a>
+    </div>
+</body>

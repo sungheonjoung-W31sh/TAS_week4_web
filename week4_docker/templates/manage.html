@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>게시판 관리</title>
+</head>
+<body>
+	<nav class="tab-menu">
+		<a href="/home" class="tab">홈</a>
+		<a href="/search_user" class="tab">사용자 검색</a>
+		<a href="/my_page" class="tab">마이페이지</a>
+		<a href="/manage" class="tab">게시판 관리</a>
+		<a href="/logout" class="tab">로그아웃</a>
+		<span class="welcome"><strong>{{ real_name }}</strong>님, 환영합니다!</span>
+		<img src="{{ url_for('static', filename='images/' + my_profile) }}" class="nav-profile" alt="프로필">
+	</nav>
+
+    <h2>게시판 관리</h2>
+    <table class="board">
+        <tr>
+            <th>번호</th>
+            <th>제목</th>
+            <th>작성자</th>
+            <th>관리</th>
+        </tr>
+        {% for post in posts %}
+        <tr>
+            <td>{{ post[0] }}</td>
+            <td>{{ post[1] }}</td>
+            <td>{{ post[3] }}</td>
+            <td>
+                <a href="/edit_post/{{ post[0] }}" class="manage-btn edit">수정</a>
+                <a href="/delete_post/{{ post[0] }}" class="manage-btn delete"
+                   onclick="return confirm('정말 삭제하시겠습니까?')">삭제</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+</html>

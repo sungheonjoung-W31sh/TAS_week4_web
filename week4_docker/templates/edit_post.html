@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+	<nav class="tab-menu">
+		<a href="/home" class="tab">홈</a>
+		<a href="/search_user" class="tab">사용자 검색</a>
+		<a href="/my_page" class="tab">마이페이지</a>
+		<a href="/manage" class="tab">게시판 관리</a>
+		<a href="/logout" class="tab">로그아웃</a>
+		<span class="welcome"><strong>{{ real_name }}</strong>님, 환영합니다!</span>
+		<img src="{{ url_for('static', filename='images/' + my_profile) }}" class="nav-profile" alt="프로필">
+	</nav>
+	<h2>글 수정</h2>
+	<div class="write-form">
+		<form action="/edit_post/{{ post[0] }}" method="POST">
+			<input type="text" name="title" value="{{ post[1] }}" required>
+			<textarea name="content" rows="10" required>{{ post[2] }}</textarea>
+			<button type="submit">글 수정</button>
+		</form>
+	</div>
+
+</body>
+
+</html>

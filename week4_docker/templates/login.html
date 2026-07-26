@@ -1,0 +1,15 @@
+<head>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="login-page">
+  <form action="/login" method="POST">
+    <h1>Login</h1>
+    <input type="text" name="id" placeholder="ID">
+    <input type="password" name="pw" placeholder="PW">
+    <button type="submit">로그인</button>
+	<div class="login-links">
+		<a href="/sign_up">회원가입</a>
+		<a href="/find_account">아이디/비밀번호 찾기</a>
+	</div>
+  </form>
+</body>

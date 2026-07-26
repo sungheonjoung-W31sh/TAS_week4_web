@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>회원 정보 수정</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="tab-menu">
+        <a href="/home" class="tab">홈</a>
+        <a href="/search_user" class="tab">사용자 검색</a>
+        <a href="/my_page" class="tab">마이페이지</a>
+        <a href="/manage" class="tab">게시판 관리</a>
+        <a href="/logout" class="tab">로그아웃</a>
+        <span class="welcome"><strong>{{ real_name }}</strong>님, 환영합니다!</span>
+        <img src="{{ url_for('static', filename='images/' + my_profile) }}" class="nav-profile" alt="프로필">
+    </nav>
+
+    <div class="profile">
+        <h2>회원 정보 수정</h2>
+        <form action="/change_info" method="post" enctype="multipart/form-data">
+            <table>
+                <tr>
+                    <th>프로필 사진</th>
+                    <td><input type="file" name="profile" accept="image/*"></td>
+                </tr>
+                <tr>
+                    <th>아이디</th>
+                    <td><input type="text" name="id" value="{{ info[0] }}" readonly></td>
+                </tr>
+                <tr>
+                    <th>이름</th>
+                    <td><input type="text" name="name" value="{{ info[1] }}"></td>
+                </tr>
+                <tr>
+                    <th>소속</th>
+                    <td><input type="text" name="Affiliation" value="{{ info[2] or '' }}"></td>
+                </tr>
+                <tr>
+                    <th>이메일</th>
+                    <td><input type="email" name="EMAIL" value="{{ info[3] or '' }}"></td>
+                </tr>
+                <tr>
+                    <th>성별</th>
+                    <td>
+                        <select name="gender">
+                            <option value="">선택 안 함</option>
+                            <option value="male" {% if info[4] == 'male' %}selected{% endif %}>남성</option>
+                            <option value="female" {% if info[4] == 'female' %}selected{% endif %}>여성</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <th>새 비밀번호</th>
+                    <td><input type="password" name="pw" placeholder="변경 시에만 입력"></td>
+                </tr>
+                <tr>
+                    <th>비밀번호 확인</th>
+                    <td><input type="password" name="pw_check" placeholder="변경 시에만 입력"></td>
+                </tr>
+            </table>
+
+            <div class="btn-group">
+                <button type="submit" class="btn-save">수정하기</button>
+                <button type="submit" formaction="/delete" class="btn-delete"
+                    onclick="return confirm('복구 불가능합니다. 진짜 탈퇴하시겠습니까?')">회원탈퇴</button>
+				<a href="/my_page" class="btn-cancel">돌아가기</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
